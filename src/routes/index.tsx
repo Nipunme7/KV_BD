@@ -6,7 +6,7 @@ import { Cake } from "@/components/birthday/Cake";
 import { Confetti } from "@/components/birthday/Confetti";
 import { GiftCard } from "@/components/birthday/GiftCard";
 
-const NAME = "Kavya";
+const NAME = "miss non alien";
 const TITLE = `Happy Birthday, ${NAME}!`;
 const DESCRIPTION = `A little interactive birthday surprise for ${NAME}: pop balloons, blow out the candles and make a wish.`;
 
@@ -118,7 +118,7 @@ function Index() {
             </p>
             <h1 className="mt-6 max-w-full px-1 font-display text-[clamp(2.35rem,11vw,3.75rem)] font-extrabold leading-[1.05] text-foreground sm:text-6xl md:text-8xl">
               <HoppingText text="Happy Birthday," className="block" />
-              <span className="mt-2 block text-primary">{NAME}!</span>
+              <span className="mt-2 block break-words text-primary">{NAME}!</span>
             </h1>
             <p className="mt-6 max-w-md px-1 text-lg text-muted-foreground sm:text-xl">
               Balloons to pop, candles to blow out and way too much confetti. Go wild.
