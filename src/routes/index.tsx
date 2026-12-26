@@ -80,7 +80,7 @@ function Index() {
       {!opened ? (
         <main className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
           <p className="font-display text-2xl font-semibold text-muted-foreground">
-            Psst, {NAME}...
+            Hey birthday girl...
           </p>
           <h1 className="mt-1 max-w-full px-1 font-display text-4xl font-extrabold leading-tight text-foreground sm:text-6xl">
             Something's waiting for you
