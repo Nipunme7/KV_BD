@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Balloons } from "@/components/birthday/Balloons";
+import { BirthdayMusic, type BirthdayMusicHandle } from "@/components/birthday/BirthdayMusic";
 import { Cake } from "@/components/birthday/Cake";
 import { Confetti } from "@/components/birthday/Confetti";
 import { GiftCard } from "@/components/birthday/GiftCard";
 
-const NAME = "miss non alien";
+const NAME = "Kavya";
 const TITLE = `Happy Birthday, ${NAME}!`;
 const DESCRIPTION = `A little interactive birthday surprise for ${NAME}: pop balloons, blow out the candles and make a wish.`;
 
@@ -71,16 +72,18 @@ function HoppingText({ text, className }: { text: string; className?: string }) 
 function Index() {
   const [opened, setOpened] = useState(false);
   const [burst, setBurst] = useState(0);
+  const musicRef = useRef<BirthdayMusicHandle>(null);
   const party = () => setBurst((b) => b + 1);
 
   return (
-    <div className="bg-party min-h-screen overflow-x-hidden">
+    <div className="bg-party min-h-screen overflow-x-hidden pb-20">
+      <BirthdayMusic ref={musicRef} visible={opened} />
       <Confetti burst={burst} />
 
       {!opened ? (
         <main className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
           <p className="font-display text-2xl font-semibold text-muted-foreground">
-            Hey birthday girl...
+            Psst, {NAME}...
           </p>
           <h1 className="mt-1 max-w-full px-1 font-display text-4xl font-extrabold leading-tight text-foreground sm:text-6xl">
             Something's waiting for you
@@ -90,6 +93,7 @@ function Index() {
             onClick={() => {
               setOpened(true);
               party();
+              void musicRef.current?.play();
             }}
             aria-label="Open your present"
             className="anim-wiggle group mt-12 cursor-pointer rounded-3xl outline-hidden focus-visible:ring-3 focus-visible:ring-ring"

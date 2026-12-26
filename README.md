@@ -1,4 +1,4 @@
-# Happy Birthday, miss non alien!
+# Happy Birthday, Kavya!
 
 A little interactive birthday surprise: pop balloons, blow out the candles, make a wish, and open the gift at the end.
 
